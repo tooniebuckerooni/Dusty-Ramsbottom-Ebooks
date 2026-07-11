@@ -1,0 +1,212 @@
+---
+import '../styles/global.css';
+import { SITE, GA_MEASUREMENT_ID, url } from '../config';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Path to a social-share image under /public (defaults to site card). */
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'book';
+  /** JSON-LD structured data object(s) for SEO. */
+  jsonLd?: object | object[];
+}
+
+const {
+  title,
+  description = SITE.description,
+  ogImage = '/covers/site-card.svg',
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = title === SITE.title ? `${SITE.title} — Books & Ebooks` : `${title} | ${SITE.title}`;
+
+const authorJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.author,
+  url: new URL(url('/'), Astro.site).href,
+  jobTitle: 'Author',
+};
+
+const jsonLdBlocks = [authorJsonLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+
+const nav = [
+  { label: 'Books', href: url('/books/') },
+  { label: 'Articles', href: url('/articles/') },
+  { label: 'Free Resources', href: url('/resources/') },
+  { label: 'About', href: url('/about/') },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} — Articles`} href={new URL(url('/rss.xml'), Astro.site)} />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(url(ogImage), Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLdBlocks.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
+
+    {GA_MEASUREMENT_ID && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
+        <script
+          set:html={`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        />
+      </>
+    )}
+    <!-- Prefer Plausible or Fathom? Paste their script tag here instead
+         and leave GA_MEASUREMENT_ID empty in src/config.ts. -->
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href={url('/')}>Dusty <span>Ramsbottom</span></a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+            <li><a class="btn btn-primary nav-cta" href={url('/newsletter/')}>Newsletter</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="wordmark">Dusty <span>Ramsbottom</span></p>
+          <p class="muted">{SITE.tagline}</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            {nav.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+            <li><a href={url('/newsletter/')}>Newsletter</a></li>
+            <li><a href={url('/contact/')}>Contact</a></li>
+            <li><a href={url('/rss.xml')}>RSS</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container">
+        <p class="muted fineprint">
+          © {new Date().getFullYear()} {SITE.author}. All books available on Amazon.
+          As an Amazon reader you're covered by Amazon's checkout, delivery, and returns.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 0.8rem;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    margin: 0;
+  }
+
+  .wordmark span { color: var(--brand); }
+
+  nav ul {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-header nav a:not(.nav-cta) {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 0.98rem;
+  }
+
+  .site-header nav a:not(.nav-cta):hover { color: var(--brand-strong); }
+
+  .nav-cta { padding: 0.45rem 1.1rem; font-size: 0.92rem; }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+    padding-block: 2.5rem 1.5rem;
+    background: var(--bg-inset);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .site-footer nav ul {
+    display: flex;
+    gap: 0.35rem 1.25rem;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 28rem;
+  }
+
+  .site-footer a { color: var(--text-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--brand-strong); }
+
+  .fineprint { font-size: 0.85rem; margin: 0; }
+</style>

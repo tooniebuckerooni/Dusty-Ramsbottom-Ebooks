@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tooniebuckerooni.github.io/Dusty-Ramsbottom-Ebooks/sitemap-index.xml

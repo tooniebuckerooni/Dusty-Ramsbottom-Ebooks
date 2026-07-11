@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookCard from '../../components/BookCard.astro';
+
+const books = (await getCollection('books')).sort((a, b) => a.data.order - b.data.order);
+const nonfiction = books.filter((b) => b.data.category === 'nonfiction');
+const fiction = books.filter((b) => b.data.category === 'fiction');
+---
+
+<BaseLayout
+  title="Books"
+  description="All books by Dusty Ramsbottom: practical handbooks for trivia and music bingo hosts, and the science-fiction novel Rogue Planet. Available on Amazon."
+>
+  <section>
+    <div class="container">
+      <h1>Books</h1>
+      <p class="muted lede">
+        Practical handbooks for DIY entertainers, and fiction for when the show's over.
+        All titles are available on Amazon for Kindle and the free Kindle app.
+      </p>
+
+      <h2 class="group">For DIY Entertainers</h2>
+      <div class="grid">
+        {nonfiction.map((book) => <BookCard book={book} />)}
+      </div>
+
+      <h2 class="group">Fiction</h2>
+      <div class="grid">
+        {fiction.map((book) => <BookCard book={book} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede { font-size: 1.15rem; max-width: 42rem; }
+  .group { margin-top: 3rem; }
+</style>

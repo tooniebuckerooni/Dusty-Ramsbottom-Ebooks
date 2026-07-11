@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+---
+
+<BaseLayout
+  title="Free Resources"
+  description="Free downloads for DIY entertainers from Dusty Ramsbottom: printable checklists and starter kits for hosting trivia nights and music bingo."
+>
+  <section>
+    <div class="container narrow">
+      <h1>Free Resources</h1>
+      <p class="muted lede">
+        Printables and starter kits pulled straight from the books. Join the newsletter
+        and they're yours — new resources get added as the catalog grows.
+      </p>
+
+      <div class="resource card">
+        <span class="badge">Printable checklist</span>
+        <h2>The Trivia Night Starter Kit</h2>
+        <p>
+          A one-page pre-flight checklist for your first (or fiftieth) trivia night:
+          the two-week planning timeline, the gear that actually matters, a proven
+          round structure, and the three announcements to make before question one.
+        </p>
+        <NewsletterSignup
+          compact
+          downloadHref="/downloads/trivia-night-starter-kit.html"
+          downloadLabel="Open the Trivia Night Starter Kit"
+        />
+      </div>
+
+      <div class="resource card upcoming">
+        <span class="badge">Coming soon</span>
+        <h2>Music Bingo Theme-Night Calendar</h2>
+        <p class="muted">
+          A year of ready-to-run music bingo themes with playlist starters.
+          Newsletter subscribers get it first.
+        </p>
+      </div>
+
+      <div class="resource card upcoming">
+        <span class="badge">Coming soon</span>
+        <h2>Interactive tools</h2>
+        <p class="muted">
+          A free bingo-card generator and trivia round builder are on the roadmap —
+          useful on their own, better with the books.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede { font-size: 1.15rem; }
+
+  .resource { margin-top: 1.75rem; }
+  .resource h2 { margin-top: 0.6rem; font-size: 1.5rem; }
+  .upcoming { opacity: 0.75; }
+</style>

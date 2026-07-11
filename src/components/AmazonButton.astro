@@ -1,0 +1,30 @@
+---
+interface Props {
+  amazonUrl: string;
+  status: 'available' | 'coming-soon';
+  large?: boolean;
+}
+
+const { amazonUrl, status, large = false } = Astro.props;
+---
+
+{status === 'available' ? (
+  <a
+    class:list={['btn btn-primary', { large }]}
+    href={amazonUrl}
+    target="_blank"
+    rel="noopener sponsored"
+  >
+    Buy on Amazon
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
+) : (
+  <span class:list={['btn btn-outline coming-soon', { large }]}>Coming soon to Amazon</span>
+)}
+
+<style>
+  .large { padding: 0.9rem 1.9rem; font-size: 1.08rem; }
+  .coming-soon { cursor: default; }
+</style>

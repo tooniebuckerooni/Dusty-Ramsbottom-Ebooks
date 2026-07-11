@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with author Dusty Ramsbottom — reader questions, hosting questions, media, and speaking inquiries."
+>
+  <section>
+    <div class="container narrow">
+      <h1>Contact</h1>
+      <p class="lede">
+        Reader mail, hosting questions, media, bulk orders, or "hey, your book helped
+        me book a Thursday residency" stories — all welcome.
+      </p>
+
+      <div class="card">
+        <h2>Email</h2>
+        <p>
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+        </p>
+        <p class="muted">
+          I read everything; replies can take a few days when a book deadline is
+          chewing on me.
+        </p>
+      </div>
+
+      <p class="muted note">
+        Found a typo in one of the books? You're my favorite kind of reader — send it
+        over and I'll fix it in the next revision.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede { font-size: 1.15rem; }
+  .card h2 { font-size: 1.3rem; }
+  .note { margin-top: 2rem; }
+</style>

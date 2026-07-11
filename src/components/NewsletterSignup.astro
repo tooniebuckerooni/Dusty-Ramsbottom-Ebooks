@@ -1,0 +1,115 @@
+---
+import { NEWSLETTER_ACTION, url } from '../config';
+
+interface Props {
+  heading?: string;
+  blurb?: string;
+  /** Optional lead magnet delivered after signup (path under /public). */
+  downloadHref?: string;
+  downloadLabel?: string;
+  compact?: boolean;
+}
+
+const {
+  heading = 'Get the next book (and the good ideas) first',
+  blurb = 'New releases, hosting tips, and free printables for DIY entertainers. No spam, unsubscribe anytime.',
+  downloadHref,
+  downloadLabel = 'Download your freebie',
+  compact = false,
+} = Astro.props;
+
+// PLACEHOLDER MODE: until NEWSLETTER_ACTION is set in src/config.ts, the
+// form doesn't submit anywhere — a script below shows a friendly message
+// (and still hands over the download) instead.
+const live = NEWSLETTER_ACTION.length > 0;
+---
+
+<div class:list={['signup card', { compact }]}>
+  {!compact && <h3>{heading}</h3>}
+  {!compact && <p class="muted">{blurb}</p>}
+  <form
+    data-newsletter-form
+    method="post"
+    action={live ? NEWSLETTER_ACTION : undefined}
+    target={live ? '_blank' : undefined}
+  >
+    <label class="visually-hidden" for={`email-${downloadHref ?? 'main'}`}>Email address</label>
+    <input
+      id={`email-${downloadHref ?? 'main'}`}
+      type="email"
+      name="email"
+      required
+      placeholder="you@example.com"
+      autocomplete="email"
+    />
+    <button class="btn btn-primary" type="submit">
+      {downloadHref ? 'Send me the freebie' : 'Subscribe'}
+    </button>
+  </form>
+  <p class="confirmation" hidden data-newsletter-confirmation>
+    You're on the list! The newsletter officially launches soon — you haven't missed anything yet.
+    {downloadHref && (
+      <a class="download-link" href={url(downloadHref)} target="_blank">{downloadLabel} →</a>
+    )}
+  </p>
+</div>
+
+<script>
+  // Placeholder behavior: forms without an action show the thank-you note
+  // (and reveal the download link) instead of submitting.
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach((form) => {
+    if (form.getAttribute('action')) return; // live provider wired up — let it submit
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      form.hidden = true;
+      const note = form.parentElement?.querySelector<HTMLElement>('[data-newsletter-confirmation]');
+      if (note) note.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .signup { max-width: 34rem; }
+  .signup.compact { padding: 1rem 1.25rem; }
+
+  form {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  input {
+    flex: 1 1 14rem;
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-inset);
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  input:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+
+  .confirmation {
+    margin: 0;
+    font-weight: 550;
+  }
+
+  .download-link {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-weight: 700;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

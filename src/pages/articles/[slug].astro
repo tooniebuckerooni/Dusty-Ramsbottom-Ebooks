@@ -1,0 +1,88 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AmazonButton from '../../components/AmazonButton.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { SITE, url } from '../../config';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { title, description, pubDate, relatedBook } = article.data;
+const { Content } = await render(article);
+
+const book = relatedBook ? await getEntry('books', relatedBook) : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  author: { '@type': 'Person', name: SITE.author },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<BaseLayout title={title} description={description} ogType="article" jsonLd={jsonLd}>
+  <section>
+    <div class="container narrow">
+      <p class="muted meta">
+        <a href={url('/articles/')}>← All articles</a> ·
+        <time datetime={pubDate.toISOString()}>
+          {pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        </time>
+        · by {SITE.author}
+      </p>
+      <h1>{title}</h1>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {book && (
+        <aside class="book-cta card" style={`--book-accent: ${book.data.accentColor}`}>
+          <a href={url(`/books/${book.id}/`)} class="cta-cover">
+            <img src={url(book.data.coverImage)} alt={book.data.coverAlt} width="160" height="240" loading="lazy" />
+          </a>
+          <div>
+            <p class="badge">Goes deeper in the book</p>
+            <h2><a href={url(`/books/${book.id}/`)}>{book.data.title}</a></h2>
+            <p class="muted">{book.data.hook}</p>
+            <AmazonButton amazonUrl={book.data.amazonUrl} status={book.data.status} />
+          </div>
+        </aside>
+      )}
+
+      <NewsletterSignup />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .meta { font-size: 0.9rem; }
+
+  .book-cta {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-block: 3rem 2rem;
+    border-top: 3px solid var(--book-accent);
+  }
+
+  @media (max-width: 40rem) {
+    .book-cta { grid-template-columns: 1fr; }
+    .cta-cover { max-width: 8rem; }
+  }
+
+  .cta-cover img { border-radius: 3px 6px 6px 3px; box-shadow: var(--shadow); }
+
+  .book-cta h2 { font-size: 1.4rem; margin-bottom: 0.35rem; }
+  .book-cta h2 a { color: var(--text); text-decoration: none; }
+  .book-cta h2 a:hover { color: var(--brand-strong); }
+  .book-cta .badge { color: var(--book-accent); background: color-mix(in srgb, var(--book-accent) 14%, transparent); }
+</style>

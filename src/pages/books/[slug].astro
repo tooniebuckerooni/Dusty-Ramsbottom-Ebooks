@@ -1,0 +1,261 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AmazonButton from '../../components/AmazonButton.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { SITE, url } from '../../config';
+
+export async function getStaticPaths() {
+  const books = await getCollection('books');
+  return books.map((book) => ({ params: { slug: book.id }, props: { book } }));
+}
+
+const { book } = Astro.props;
+const {
+  title, subtitle, coverImage, coverAlt, accentColor, hook, description,
+  benefits, tocPreview, sampleExcerpt, amazonUrl, status, testimonials, faq,
+  category, series, seriesOrder,
+} = book.data;
+
+const { Content } = await render(book);
+
+const relatedArticles = (await getCollection('articles', ({ data }) => data.relatedBook === book.id && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: title,
+  description,
+  author: { '@type': 'Person', name: SITE.author },
+  bookFormat: 'https://schema.org/EBook',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: new URL(url(coverImage), Astro.site).href,
+  ...(series ? { isPartOf: { '@type': 'BookSeries', name: series, position: seriesOrder } } : {}),
+};
+---
+
+<BaseLayout title={title} description={description} ogType="book" ogImage={coverImage} jsonLd={jsonLd}>
+  <article style={`--book-accent: ${accentColor}`}>
+    <section class="book-hero">
+      <div class="container hero-grid">
+        <div class="cover">
+          <img src={url(coverImage)} alt={coverAlt} width="400" height="600" />
+        </div>
+        <div>
+          <p class="badge">
+            {category === 'fiction'
+              ? (series ? `${series} · Book ${seriesOrder}` : 'Fiction')
+              : 'For DIY Entertainers'}
+          </p>
+          <h1>{title}</h1>
+          <p class="subtitle">{subtitle}</p>
+          <p class="hook">{hook}</p>
+          <div class="buy-row">
+            <AmazonButton amazonUrl={amazonUrl} status={status} large />
+            <span class="muted formats">Kindle ebook · read on any device with the free Kindle app</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container narrow">
+        <h2>{category === 'fiction' ? 'Why you’ll love it' : 'What you’ll learn'}</h2>
+        <ul class="benefits">
+          {benefits.map((benefit) => (
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 13 4 4L19 7" stroke="var(--book-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              {benefit}
+            </li>
+          ))}
+        </ul>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <h2>{category === 'fiction' ? 'Inside the book' : 'Chapter preview'}</h2>
+        <ol class="toc">
+          {tocPreview.map((chapter) => <li>{chapter}</li>)}
+        </ol>
+
+        <h2>A taste of it</h2>
+        <blockquote class="excerpt">
+          <p>{sampleExcerpt}</p>
+          <cite>— from <em>{title}</em></cite>
+        </blockquote>
+
+        {testimonials.length > 0 && (
+          <>
+            <h2>What readers say</h2>
+            <div class="testimonials">
+              {testimonials.map((t) => (
+                <figure class="card">
+                  <blockquote><p>“{t.quote}”</p></blockquote>
+                  <figcaption class="muted">— {t.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </>
+        )}
+
+        {faq.length > 0 && (
+          <>
+            <h2>Questions, answered</h2>
+            {faq.map((item) => (
+              <details class="faq-item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </>
+        )}
+
+        <div class="closer card">
+          <h3>Ready to read?</h3>
+          <p class="muted">Grab it on Amazon — reviews there genuinely help indie authors like me.</p>
+          <AmazonButton amazonUrl={amazonUrl} status={status} large />
+        </div>
+      </div>
+    </section>
+
+    {relatedArticles.length > 0 && (
+      <section class="related">
+        <div class="container">
+          <h2>Related reading, free</h2>
+          <div class="grid">
+            {relatedArticles.map((article) => <ArticleCard article={article} />)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section>
+      <div class="container narrow">
+        <NewsletterSignup
+          heading={category === 'fiction' ? 'Hear about the next book first' : 'More hosting ideas, monthly-ish'}
+        />
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .book-hero {
+    background:
+      radial-gradient(ellipse 55% 65% at 75% 0%, color-mix(in srgb, var(--book-accent) 18%, transparent), transparent),
+      var(--bg-inset);
+    border-bottom: 1px solid var(--border);
+    padding-block: 4rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(14rem, 18rem) 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (max-width: 48rem) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .cover { max-width: 15rem; }
+  }
+
+  .cover img {
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: var(--shadow);
+  }
+
+  .subtitle {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--book-accent);
+    margin-top: -0.5rem;
+  }
+
+  .hook { font-size: 1.12rem; max-width: 38rem; }
+
+  .buy-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .formats { font-size: 0.88rem; max-width: 16rem; }
+
+  section h2 { margin-top: 2.5rem; }
+
+  .benefits {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .benefits li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+  }
+
+  .benefits svg { flex-shrink: 0; transform: translateY(2px); }
+
+  .toc {
+    padding-left: 1.5rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .toc li::marker {
+    color: var(--book-accent);
+    font-weight: 700;
+  }
+
+  .excerpt {
+    margin: 0;
+    padding: 1.5rem 1.75rem;
+    background: var(--bg-raised);
+    border-left: 3px solid var(--book-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-style: italic;
+  }
+
+  .excerpt cite { font-size: 0.9rem; font-style: normal; color: var(--text-muted); }
+
+  .testimonials { display: grid; gap: 1rem; }
+  .testimonials blockquote { margin: 0 0 0.5rem; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding-block: 0.85rem;
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 1.05rem;
+  }
+
+  .faq-item p { margin: 0.6rem 0 0; color: var(--text-muted); }
+
+  .closer {
+    text-align: center;
+    margin-top: 3rem;
+    border-top: 3px solid var(--book-accent);
+  }
+
+  .related {
+    background: var(--bg-inset);
+    border-block: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+</style>
