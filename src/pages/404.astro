@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../config';
+---
+
+<BaseLayout title="Page not found" description="This page has drifted off between the stars.">
+  <section>
+    <div class="container narrow lost">
+      <p class="badge">404</p>
+      <h1>This page went rogue.</h1>
+      <p class="lede muted">
+        Like a certain planet, it's drifted somewhere unlit and uncharted.
+        Let's get you back to civilization.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={url('/')}>Back home</a>
+        <a class="btn btn-outline" href={url('/books/')}>Browse the books</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost { text-align: center; padding-block: 4rem; }
+  .lede { font-size: 1.15rem; }
+  .actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+  .badge { margin-bottom: 1rem; }
+</style>

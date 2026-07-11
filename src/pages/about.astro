@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { url } from '../config';
+---
+
+<BaseLayout
+  title="About Dusty Ramsbottom"
+  description="Dusty Ramsbottom writes practical handbooks for DIY entertainers — trivia hosts, music bingo hosts — and science fiction, starting with the novel Rogue Planet."
+>
+  <section>
+    <div class="container narrow">
+      <h1>About Dusty</h1>
+
+      <!-- DUSTY: this bio is draft copy — make it yours. A photo here
+           (public/dusty.jpg + an <img> tag) would help a lot too. -->
+      <div class="prose">
+        <p>
+          I'm Dusty Ramsbottom — author, host, and career believer in the idea that a
+          regular person with a microphone and a plan can out-entertain a hired
+          professional.
+        </p>
+        <p>
+          I've spent years behind the mic running trivia nights and music bingo — the
+          kind of nights where strangers high-five and the bar asks you back before
+          you've packed up the speaker. The handbooks I write are the manuals I wish
+          someone had handed me at the start: practical, tested, and honest about what
+          actually works in a loud room on a Tuesday.
+        </p>
+        <p>
+          When the amp is off, I write science fiction.
+          <a href={url('/books/rogue-planet/')}><em>Rogue Planet</em></a> — my first
+          novel, and book one of a planned series — is about a sunless world drifting
+          into charted space, and the survey crew unlucky enough to land the claim.
+        </p>
+        <p>
+          Everything I publish lives on Amazon, and the free articles and resources on
+          this site are the fastest way to sample how I think before you buy a book.
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href={url('/books/')}>See the books</a>
+        <a class="btn btn-outline" href={url('/contact/')}>Get in touch</a>
+      </div>
+
+      <NewsletterSignup />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cta-row {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-block: 2rem 3rem;
+  }
+</style>

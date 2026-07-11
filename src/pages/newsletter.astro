@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+---
+
+<BaseLayout
+  title="Newsletter"
+  description="Join Dusty Ramsbottom's newsletter for new book releases, hosting tips for trivia and music bingo, and free printable resources for DIY entertainers."
+>
+  <section>
+    <div class="container narrow">
+      <h1>The Newsletter</h1>
+      <p class="lede">
+        One email when it matters: new books, new free resources, and the hosting
+        ideas that didn't fit anywhere else. No filler, no daily drip, unsubscribe in
+        one click.
+      </p>
+
+      <ul class="perks">
+        <li>🎁 The <strong>Trivia Night Starter Kit</strong> immediately, free</li>
+        <li>📚 New releases before Amazon's algorithm hears about them</li>
+        <li>🎤 Hosting tips and theme-night ideas for trivia & music bingo</li>
+        <li>🪐 First looks at what's next in the <em>Rogue Planet</em> series</li>
+      </ul>
+
+      <NewsletterSignup
+        heading="Join the list"
+        blurb="Free to join, easy to leave. The starter kit is yours either way."
+        downloadHref="/downloads/trivia-night-starter-kit.html"
+        downloadLabel="Open the Trivia Night Starter Kit"
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede { font-size: 1.15rem; }
+
+  .perks {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+    margin-block: 2rem;
+    font-size: 1.08rem;
+  }
+</style>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Trivia Night Starter Kit — Dusty Ramsbottom</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #2b241d;
+    background: #f3ede2;
+    margin: 0;
+    padding: 2rem 1rem;
+    line-height: 1.5;
+  }
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    background: #fff;
+    padding: 2.5rem 2.75rem;
+    border-top: 6px solid #b3761c;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  header { border-bottom: 2px solid #b3761c; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+  h1 { margin: 0; font-size: 1.9rem; }
+  .by { color: #6f6456; font-style: italic; margin: 0.25rem 0 0; }
+  h2 {
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b3761c;
+    margin: 1.75rem 0 0.5rem;
+    font-family: Helvetica, Arial, sans-serif;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 0.28rem 0 0.28rem 1.9rem; position: relative; }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.42rem;
+    width: 0.95rem; height: 0.95rem;
+    border: 2px solid #b3761c;
+    border-radius: 3px;
+  }
+  .tip { background: #faf3e4; border-left: 3px solid #b3761c; padding: 0.7rem 1rem; margin-top: 1.6rem; font-style: italic; }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd3c2; font-size: 0.9rem; color: #6f6456; }
+  .print-btn {
+    font-family: Helvetica, Arial, sans-serif;
+    background: #b3761c; color: #fff; border: none;
+    padding: 0.6rem 1.4rem; border-radius: 999px;
+    font-size: 1rem; cursor: pointer; margin-bottom: 1.5rem;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; padding: 0.5rem; }
+    .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <button class="print-btn" onclick="window.print()">🖨 Print this checklist</button>
+  <header>
+    <h1>The Trivia Night Starter Kit</h1>
+    <p class="by">A pre-flight checklist from <strong>The Trivia Host Handbook</strong> by Dusty Ramsbottom</p>
+  </header>
+
+  <h2>Two weeks out — plan the show</h2>
+  <ul>
+    <li>Lock the format: 4–6 rounds × 8–10 questions, ~2 hours total</li>
+    <li>Pick a theme for each round (keep at least one "general knowledge")</li>
+    <li>Write or source questions — per round aim for 2–3 easy, 4–5 medium, 1–2 hard</li>
+    <li>Write one wager-style final question to close the night</li>
+    <li>Decide prizes (bar tab, merch, bragging-rights trophy)</li>
+  </ul>
+
+  <h2>One week out — logistics</h2>
+  <ul>
+    <li>Confirm date, start time, and space with the venue</li>
+    <li>Test your mic + speaker in a room, not just your kitchen</li>
+    <li>Print answer sheets — one per team per round, plus 25% spares</li>
+    <li>Print (or load) your host question sheets with answers marked</li>
+    <li>Ask the venue to promote it: chalkboard, social post, table tents</li>
+  </ul>
+
+  <h2>Day of — gear bag</h2>
+  <ul>
+    <li>Mic, speaker, cables, power strip, extension cord</li>
+    <li>Answer sheets, spare pens (twice as many as you think)</li>
+    <li>Timer (phone is fine), clipboard, calculator for scoring</li>
+    <li>Water for you — two hours of talking is no joke</li>
+    <li>Backup plan: printed questions in case tech dies</li>
+  </ul>
+
+  <h2>At the top of the show — announce these three things</h2>
+  <ul>
+    <li>The rules: team size limit, no phones, answers in writing</li>
+    <li>The rulings: spelling doesn't count, host's call is final (say it with a smile)</li>
+    <li>The rhythm: how many rounds, when the break is, what the prizes are</li>
+  </ul>
+
+  <h2>During the night</h2>
+  <ul>
+    <li>Read every question twice — bars are loud</li>
+    <li>Score round N while teams play round N+1</li>
+    <li>Announce standings between rounds — the leaderboard is the drama</li>
+    <li>Celebrate great wrong answers; keep dead air near zero</li>
+  </ul>
+
+  <div class="tip">
+    Host's secret: the night is a success if the <em>third-place</em> team had fun.
+    Winners always have fun. Design for everyone else.
+  </div>
+
+  <footer>
+    Want the full system — question-writing frameworks, venue pitching, dispute handling,
+    and budget gear lists? <strong>The Trivia Host Handbook</strong> by Dusty Ramsbottom
+    is available on Amazon. © Dusty Ramsbottom
+  </footer>
+</div>
+</body>
+</html>

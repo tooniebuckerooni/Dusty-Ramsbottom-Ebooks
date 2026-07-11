@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+
+const CATEGORIES = [
+  { id: 'trivia-hosting', label: 'Trivia Hosting' },
+  { id: 'music-bingo', label: 'Music Bingo' },
+  { id: 'fiction', label: 'Fiction' },
+] as const;
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="Articles"
+  description="Free guides and articles from Dusty Ramsbottom: how to host trivia nights and music bingo, plus notes from the fiction desk."
+>
+  <section>
+    <div class="container">
+      <h1>Articles</h1>
+      <p class="muted lede">
+        Free, practical guides on hosting great nights — and the occasional dispatch
+        from deep space. New posts land in the <a href="../newsletter/">newsletter</a> first.
+      </p>
+
+      {CATEGORIES.map(({ id, label }) => {
+        const inCategory = articles.filter((a) => a.data.category === id);
+        return inCategory.length > 0 ? (
+          <>
+            <h2 class="group">{label}</h2>
+            <div class="grid">
+              {inCategory.map((article) => <ArticleCard article={article} />)}
+            </div>
+          </>
+        ) : null;
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede { font-size: 1.15rem; max-width: 42rem; }
+  .group { margin-top: 3rem; }
+</style>

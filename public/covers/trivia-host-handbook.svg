@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200" role="img" aria-label="The Trivia Host Handbook by Dusty Ramsbottom">
+  <defs>
+    <radialGradient id="spot" cx="50%" cy="26%" r="75%">
+      <stop offset="0%" stop-color="#3a2c17"/>
+      <stop offset="55%" stop-color="#241b10"/>
+      <stop offset="100%" stop-color="#15100a"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1200" fill="url(#spot)"/>
+  <!-- spotlight beam -->
+  <polygon points="400,40 210,560 590,560" fill="#eda63f" opacity="0.08"/>
+  <circle cx="400" cy="330" r="150" fill="#eda63f" opacity="0.1"/>
+  <text x="400" y="410" font-family="Georgia, 'Times New Roman', serif" font-size="330" font-weight="bold" fill="#eda63f" text-anchor="middle">?</text>
+  <rect x="90" y="560" width="620" height="4" fill="#eda63f"/>
+  <text x="400" y="668" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="bold" fill="#f4ede1" text-anchor="middle">THE TRIVIA</text>
+  <text x="400" y="762" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="bold" fill="#f4ede1" text-anchor="middle">HOST</text>
+  <text x="400" y="856" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="bold" fill="#eda63f" text-anchor="middle">HANDBOOK</text>
+  <text x="400" y="940" font-family="Helvetica, Arial, sans-serif" font-size="27" letter-spacing="2" fill="#b3a48e" text-anchor="middle">RUN TRIVIA NIGHTS PEOPLE</text>
+  <text x="400" y="978" font-family="Helvetica, Arial, sans-serif" font-size="27" letter-spacing="2" fill="#b3a48e" text-anchor="middle">TALK ABOUT ALL WEEK</text>
+  <rect x="300" y="1040" width="200" height="3" fill="#eda63f"/>
+  <text x="400" y="1108" font-family="Helvetica, Arial, sans-serif" font-size="34" letter-spacing="4" fill="#f4ede1" text-anchor="middle">DUSTY RAMSBOTTOM</text>
+</svg>

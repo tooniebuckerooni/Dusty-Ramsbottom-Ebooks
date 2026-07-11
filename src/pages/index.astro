@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookCard from '../components/BookCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { SITE, url } from '../config';
+
+const books = (await getCollection('books')).sort((a, b) => a.data.order - b.data.order);
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title={SITE.title}>
+  <section class="hero">
+    <div class="container">
+      <p class="badge">Author · Host · DIY Entertainer</p>
+      <h1>Books that put you behind the mic<br />— and one that leaves the planet.</h1>
+      <p class="lede">
+        I'm Dusty Ramsbottom. I write practical handbooks for people who want to host
+        unforgettable trivia and music bingo nights, and science fiction for people who'd
+        rather be very, very far away. Start with a free guide, or grab a book below.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={url('/books/')}>Browse the books</a>
+        <a class="btn btn-outline" href={url('/resources/')}>Get free resources</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>The Books</h2>
+        <a href={url('/books/')}>All books →</a>
+      </div>
+      <div class="grid">
+        {books.map((book) => <BookCard book={book} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <div class="section-title">
+        <h2>Latest Articles</h2>
+        <a href={url('/articles/')}>All articles →</a>
+      </div>
+      <div class="grid">
+        {articles.map((article) => <ArticleCard article={article} />)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split">
+      <div>
+        <h2>Free: The Trivia Night Starter Kit</h2>
+        <p>
+          A printable one-page checklist covering everything you need for your first
+          trivia night — planning timeline, gear list, round structure, and the
+          announcements to make at the top of the show. It's the pre-flight checklist
+          I wish I'd had.
+        </p>
+        <p class="muted">Join the newsletter and it's yours.</p>
+      </div>
+      <NewsletterSignup
+        downloadHref="/downloads/trivia-night-starter-kit.html"
+        downloadLabel="Open the Trivia Night Starter Kit"
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: 5rem 4rem;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent),
+      var(--bg-inset);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero .badge { margin-bottom: 1rem; }
+
+  .lede {
+    font-size: 1.2rem;
+    max-width: 42rem;
+    color: var(--text-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+  }
+
+  .alt {
+    background: var(--bg-inset);
+    border-block: 1px solid var(--border);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (max-width: 48rem) {
+    .split { grid-template-columns: 1fr; }
+  }
+</style>
