@@ -11,7 +11,7 @@ import sitemap from '@astrojs/sitemap';
 // ...and add a `public/CNAME` file containing just the domain name.
 // ─────────────────────────────────────────────────────────────────────
 export default defineConfig({
-  site: 'https://tooniebuckerooni.github.io',
-  base: '/Dusty-Ramsbottom-Ebooks',
+  site: 'https://dustyramsbottom.com',
+  base: '/',
   integrations: [sitemap()],
 });
